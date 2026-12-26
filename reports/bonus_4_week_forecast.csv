@@ -1,0 +1,5 @@
+week_start,forecast_night_orders,method
+2026-11-23,3436,OLS linear trend on 8 weekly launch observations
+2026-11-30,3384,OLS linear trend on 8 weekly launch observations
+2026-12-07,3332,OLS linear trend on 8 weekly launch observations
+2026-12-14,3281,OLS linear trend on 8 weekly launch observations

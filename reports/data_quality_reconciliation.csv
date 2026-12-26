@@ -1,0 +1,9 @@
+Issue,Rows before / affected,Fix,After / validation,Rows after / validated
+Raw order rows,340249,Source file row count,All raw rows,340249
+Duplicate order rows,3702,Deduplicate by order_id; app source preferred after transaction/time equivalence check,Duplicate order_id rows remaining,0
+City spelling variants,102359,Normalize known aliases to four canonical city names,Noncanonical city values remaining,0
+UTC timestamp rows,102224,Parse Z timestamps as UTC; naive app timestamps as IST,Unconverted UTC timestamps remaining,0
+Test orders,917,Exclude is_test=True from analytical order population,Test rows included in delivered analysis,0
+Refund rows,10128,Deduplicate and link -R rows to base order_id; preserve refund amount,Refunds linked to delivered orders,10005
+Cancelled rows,8793,Exclude from delivered-order analysis,Cancelled rows in delivered analysis,0
+Delivered rows before cleaning,321328,Deduplicate and exclude test orders,Clean delivered orders,316981

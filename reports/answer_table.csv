@@ -1,0 +1,13 @@
+Question,Answer,Query / calculation
+1,"316,981",len(delivered_all)
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52",(GMV - linked_refund_GMV).groupby(city).sum().sort_values(ascending=False)
+3,16.89%,100 * night_orders / all_since_launch_delivered_orders
+4,Night ₹475.08; Day ₹575.30,groupby(is_night).GMV.sum() / groupby(is_night).order_count
+5,Night 80.31%; Day 66.58%,"100 * mean(delivered_minutes <= promised_minutes), grouped by is_night"
+6,Night ₹-24.36; Day ₹94.88,"mean(0.22*(GMV-discount-refund)+delivery_fee-rider-packaging-store_cost_alloc), grouped by is_night"
+7,Hyderabad (₹-54.67),night.groupby(city).contribution.mean().sort_values()
+8,85.72%,"100 * mean(customer_night_order_count >= 2), among customers with >=1 night order"
+9,Night 2.72%; Day 1.81%,"100 * sum(linked_refund_GMV) / sum(GMV), grouped by is_night"
+10,"3,702",len(raw_orders) - raw_orders.drop_duplicates('order_id').shape[0]
+11,"102,224",raw_orders.created_at.str.endswith('Z').sum()
+12,Free delivery 0.7467; Control 0.6501; Lift +14.85%,night_order_count by group / assigned_user_count; (treatment/control - 1)*100
